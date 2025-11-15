@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños, Mi Amor!</title>
+    <!-- Cargamos Tailwind CSS para el estilo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Importamos fuentes bonitas de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Definimos las fuentes personalizadas */
+        .font-serif {
+            font-family: 'Playfair+Display', serif;
+        }
+        .font-sans {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* --- Estilos para la animación de aparición --- */
+        
+        /* El estado inicial: invisible y ligeramente movido */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        /* El estado final: visible y en su posición original */
+        .is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Estilos para las fotos "desacomodadas" --- */
+
+        /* Contenedor relativo para posicionar las fotos */
+        .photo-scatter {
+            position: relative;
+            width: 100%;
+            /* Le damos altura suficiente para que quepan las fotos y se pueda deslizar */
+            min-height: 1200px; 
+        }
+
+        /* Estilo base para cada foto */
+        .photo {
+            position: absolute;
+            /* Estilo de "foto instantánea" con borde, fondo blanco y sombra */
+            background-color: white;
+            padding: 0.5rem;
+            /* * AJUSTE AQUÍ *
+              Aumentamos el padding de 2rem a 4rem para dar más espacio
+              al texto del pie de foto si es muy largo.
+            */
+            padding-bottom: 4rem; 
+            border-radius: 0.25rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            /* Agregamos una transición suave a la rotación también */
+            transition: transform 0.3s ease;
+        }
+
+        /* Estilo para la imagen dentro de la foto */
+        .photo img, .photo video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* Un pequeño texto de pie de foto */
+        .photo .caption {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            text-align: center;
+            color: #555;
+            margin-top: 0.5rem;
+            position: absolute;
+            bottom: 0.5rem;
+            left: 0.5rem;
+            right: 0.5rem;
+            /* * AJUSTE AQUÍ *
+              Agregamos un alto de línea para que el texto
+              se vea ordenado si ocupa varios renglones.
+            */
+            line-height: 1.4;
+        }
+        
+        /* Efecto al pasar el mouse (opcional pero bonito) */
+        .photo:hover {
+            transform: scale(1.05) !important; /* Hacemos zoom y quitamos la rotación */
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-rose-50 font-sans text-gray-800 leading-relaxed">
+
+    <!-- Contenedor principal de la carta -->
+    <div class="max-w-3xl mx-auto p-6 md:p-12">
+
+        <!-- Encabezado -->
+        <header class="text-center my-12">
+            <h1 class="font-serif text-5xl md:text-7xl text-rose-700 fade-in">
+                ¡Feliz Cumpleaños, Mi Amor!
+            </h1>
+            <p class="text-lg text-gray-600 mt-4 fade-in" style="transition-delay: 100ms;">
+                Para la persona que ilumina cada uno de mis días.
+            </p>
+        </header>
+
+        <!-- Cuerpo de la Carta -->
+        <article class="prose prose-lg max-w-none prose-p:text-gray-700 prose-p:leading-relaxed">
+            <p class="fade-in" style="transition-delay: 200ms;">
+                Hoy es un día increíblemente especial, porque celebramos tu vida, tu luz y todo lo maravilloso que traes a este mundo (¡y especialmente a mi vida!).
+            </p>
+            <p class="fade-in" style="transition-delay: 300ms;">
+                Quería hacer algo un poquito diferente para ti, un pequeño rincón digital donde pudiéramos recordar algunos de nuestros momentos más bonitos. A medida que sigas deslizando, verás aparecer algunas de las miles de sonrisas que hemos compartido.
+            </p>
+            <p class="fade-in" style="transition-delay: 400ms;">
+                Ver cómo hemos crecido juntos me llena de una felicidad que no puedo describir. Eres mi compañera de aventuras, mi mejor amiga, mi confidente y mi amor. Admiro la fuerza que tienes, la bondad que repartes y esa sonrisa que puede arreglar cualquier cosa.
+            </p>
+            <p class="fade-in" style="transition-delay: 500ms;">
+                Te deseo toda la felicidad del universo, no solo hoy, sino cada segundo de cada día. Que sigamos coleccionando recuerdos, riéndonos hasta que te hagas pipi y construyendo esta vida tan bonita que tenemos. 
+            </p>
+            <p class="fade-in" style="transition-delay: 600ms;">
+                Ya no seas matilda, jajaja no cierto, te amo.
+            </p>
+            
+            <h2 class="font-serif text-4xl text-rose-600 mt-16 mb-8 fade-in" style="transition-delay: 600ms;">
+                Sigue deslizando...
+            </h2>
+        </article>
+
+        <!-- Galería de Fotos Desordenadas -->
+        <!-- 
+            ¡Aquí es donde pones tus fotos! 
+            Solo cambia la URL en `src=""` por el enlace de tu foto.
+            Usa https://placehold.co/ para poner fotos de prueba.
+        -->
+        <div class="photo-scatter mt-16">
+
+            <!-- Foto 1 -->
+            <div class="photo fade-in w-48 md:w-56" style="top: 0px; left: 10%; transform: rotate(-8deg);">
+                <img src="WhatsApp Image 2025-11-14 at 7.06.38 PM3.jpeg" alt="Recuerdo 1">
+                <span class="caption">El viaje increíble, en el que fuimos por tu titulo</span>
+            </div>
+            
+            <!-- Foto 2 -->
+            <div class="photo fade-in w-52 md:w-64" style="top: 180px; left: 55%; transform: rotate(5deg);">
+                <img src="4.jpeg" alt="Recuerdo 2">
+                <span class="caption">Todas las veces que fuimos a la barranca</span>
+            </div>
+
+            <!-- Foto 3 -->
+            <div class="photo fade-in w-44 md:w-52" style="top: 400px; left: 20%; transform: rotate(3deg);">
+                <img src="2.jpeg" alt="Recuerdo 3">
+                <span class="caption">La primera vez que salimos en la moto 😂</span>
+            </div>
+
+            <!-- Foto 4 -->
+            <div class="photo fade-in w-56 md:w-72" style="top: 600px; left: 40%; transform: rotate(-4deg);">
+                <!-- Cambiamos la <img> por <video> -->
+                <video src="1.mp4" autoplay muted loop playsinline alt="Recuerdo 4" class="w-full h-full object-cover block">
+                    Tu navegador no soporta el video.
+                </video>
+                <span class="caption">¿Recuerdas este dia? 😁</span>
+            </div>
+            
+            <!-- Foto 5 -->
+            <div class="photo fade-in w-48 md:w-60" style="top: 850px; left: 15%; transform: rotate(7deg);">
+                <img src="5.jpeg" alt="Recuerdo 5">
+                <span class="caption">La cena especial</span>
+            </div>
+            
+            <!-- Foto 6 -->
+            <div class="photo fade-in w-52 md:w-64" style="top: 950px; left: 60%; transform: rotate(-2deg);">
+                <img src="6.jpeg" alt="Recuerdo 6">
+                <span class="caption">Noche en el parque; Que bonita noche la de ese dia 💖</span>
+            </div>
+
+        </div>
+
+        <!-- Cierre -->
+        <footer class="mt-24 text-right mb-12">
+            <p class="fade-in font-serif text-3xl text-rose-700">
+                Con todo mi amor,
+            </p>
+            <p class="fade-in font-serif text-3xl text-rose-700" style="transition-delay: 100ms;">
+                Esau.
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- Script para la animación de aparición -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Selecciona todos los elementos que queremos animar
+            const elementsToFadeIn = document.querySelectorAll('.fade-in');
+
+            // Configuración del Intersection Observer
+            const observerOptions = {
+                root: null, // Usa el viewport como área de observación
+                rootMargin: '0px',
+                threshold: 0.1 // Se activa cuando al menos el 10% del elemento es visible
+            };
+
+            // La función que se ejecuta cuando un elemento entra en la pantalla
+            const observerCallback = (entries, observer) => {
+                entries.forEach(entry => {
+                    // Si el elemento es visible
+                    if (entry.isIntersecting) {
+                        // Agrega la clase 'is-visible' para activar la animación
+                        entry.target.classList.add('is-visible');
+                        // Deja de observar este elemento para que la animación no se repita
+                        observer.unobserve(entry.target);
+                    }
+                });
+            };
+
+            // Crea el observador
+            const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+            // Observa cada uno de los elementos
+            elementsToFadeIn.forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+
+</body>
+</html>
